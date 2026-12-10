@@ -51,10 +51,6 @@ jobs:
         dotnet restore ${{ env.SOLUTION_PATH }}
       working-directory: src
 
-    - name: Changelog
-      uses: glennawatson/ChangeLog@v1
-      id: changelog
-
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
@@ -65,8 +61,6 @@ jobs:
       run: |
         dotnet build ${{ env.solutionpath }} --configuration Release --no-restore /bl:../artifacts/binlog/build.binlog /p:ContinuousIntegrationBuild=true 
       working-directory: src
-      env:
-        CHANGE_COMMIT_LOG: ${{ steps.changelog.outputs.commitLog }}
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
